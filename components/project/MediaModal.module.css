@@ -1,0 +1,126 @@
+.modal {
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-primary);
+  color: var(--color-secondary);
+  font-family: var(--font-family);
+  overflow: hidden;
+}
+
+.modal[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+/* The page behind shouldn't scroll while the modal is open */
+:global(html):has(.modal[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] {
+    animation: fadeIn 0.2s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  padding: var(--space-1);
+}
+
+.group,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-half);
+}
+
+.actions {
+  margin-left: auto;
+}
+
+.counter {
+  min-width: 48px;
+  font-size: var(--font-size-small);
+  text-align: center;
+}
+
+.button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--border-radius-1);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--font-size-small);
+  cursor: pointer;
+  transition: background-color 0.3s ease-out;
+}
+
+.button:hover {
+  background: #fffcf026;
+}
+
+.button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.stage {
+  display: flex;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Without a caption below, keep the media off the bottom edge */
+.stage:last-child {
+  margin-bottom: var(--space-2);
+}
+
+/* Auto margins center the image and, unlike align/justify, keep its edges reachable when it overflows */
+.image {
+  flex: none;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+}
+
+.zoomable {
+  cursor: zoom-in;
+}
+
+.zoomed {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.caption {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-2);
+}
