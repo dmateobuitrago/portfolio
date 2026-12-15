@@ -1,0 +1,62 @@
+.frame {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.imageButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.image {
+  display: block;
+}
+
+.video {
+  display: block;
+  max-width: 100%;
+  max-height: 520px;
+}
+
+.badge {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-1);
+  background: #100f0fcc;
+  color: var(--color-secondary);
+}
+
+.videoButton {
+  cursor: pointer;
+}
+
+.imageButton:focus-visible,
+.videoButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Touch devices have no hover, so there the badge stays visible */
+@media (hover: hover) {
+  .hoverBadge {
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+  }
+
+  .imageButton:hover .hoverBadge,
+  .imageButton:focus-visible .hoverBadge {
+    opacity: 1;
+  }
+}

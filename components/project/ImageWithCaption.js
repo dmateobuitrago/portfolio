@@ -1,68 +1,35 @@
-import React from "react";
-import Typography from "../atoms/Typography";
+import React, { useState } from "react";
 import GridBlock from "../atoms/GridBlock";
 import OneBigColumn from "../layout/OneBigColumn";
-import styled from "styled-components";
+import ExpandableImage from "./ExpandableImage";
+import MediaCaption from "./MediaCaption";
+import MediaModal from "./MediaModal";
 
 const imgPath = "/static/images/";
 
-const Arrow = styled(Typography)`
-  &::before {
-    content: "↑";
-  }
-  @media screen and (min-width: ${(props) =>
-      props.theme.minBreakPoints.medium}) {
-    &::before {
-      content: "←";
-    }
-  }
-`;
+const ImageWithCaption = ({ image, body, layout }) => {
+  const [expanded, setExpanded] = useState(false);
+  const isHalf = layout === "half";
+  const src = imgPath + image;
 
-const CaptionContainer = styled(GridBlock)`
-  flex-direction: column;
-  justify-content: end;
-  padding-top: ${(props) => props.theme.baseUnit2};
-  @media screen and (min-width : ${props => props.theme.minBreakPoints.medium}){
-    padding-inline: ${(props) => props.theme.baseUnit2};
-  }
-`;
-
-class ImageWithCaption extends React.Component {
-  renderArrow() {
-    if (this.props.body) {
-      return <Arrow type="body" dark mb="0" />;
-    }
-  }
-
-  getImageColumn(){
-    if (this.props.layout == "half"){
-      return "4"
-    }
-    return "6"
-  }
-
-  getCaptionColumn(){
-    if (this.props.layout == "half"){
-      return "4"
-    }
-    return "2"
-  }
-
-  render() {
-    return (
-      <OneBigColumn>
-        <GridBlock col="8" colMedium={this.getImageColumn()}>
-          <img src={imgPath + this.props.image} />
-        </GridBlock>
-        <CaptionContainer col="8" colMedium={this.getCaptionColumn()} isGridContainer>
-          {this.renderArrow()}
-          <Typography type="small" dark mb="0">
-            {this.props.body}
-          </Typography>
-        </CaptionContainer>
-      </OneBigColumn>
-    );
-  }
-}
+  return (
+    <OneBigColumn>
+      <GridBlock col="8" colMedium={isHalf ? "4" : "6"}>
+        <ExpandableImage
+          src={src}
+          label={body ? `Expand image: ${body}` : "Expand image"}
+          onExpand={() => setExpanded(true)}
+        />
+      </GridBlock>
+      <MediaCaption body={body} colMedium={isHalf ? "4" : "2"} />
+      {expanded && (
+        <MediaModal
+          items={[{ type: "image", src, caption: body }]}
+          onClose={() => setExpanded(false)}
+        />
+      )}
+    </OneBigColumn>
+  );
+};
 
 export default ImageWithCaption;
