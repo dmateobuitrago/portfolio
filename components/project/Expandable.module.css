@@ -60,3 +60,12 @@
     opacity: 1;
   }
 }
+
+/* Spacing for media that isn't separated by a Divider */
+section + .media {
+  margin-top: var(--space-2);
+}
+
+.media + .media {
+  margin-top: var(--space-4);
+}

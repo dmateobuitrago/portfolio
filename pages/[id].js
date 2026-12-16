@@ -24,7 +24,7 @@ class Project extends React.Component {
   }
 
   renderImageWithCaption(item, index) {
-    return <ImageWithCaption key={index} image={item.image} body={item.caption} layout={item.layout} />;
+    return <ImageWithCaption key={index} image={item.image} body={item.caption} />;
   }
 
   renderVideoWithCaption(item, index) {
@@ -81,8 +81,6 @@ class Project extends React.Component {
         <ProjectIntro
           title={this.props.title}
           tagline={this.props.tagline}
-          tldr={this.props.tldr}
-          summary={this.props.summary}
           image={this.props.image}
         />
         <Divider />

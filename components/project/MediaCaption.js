@@ -1,20 +1,16 @@
 import React from "react";
 import Typography from "../atoms/Typography";
-import GridBlock from "../atoms/GridBlock";
 import styles from "./MediaCaption.module.css";
 
-const MediaCaption = ({ body, colMedium }) => (
-  <GridBlock
-    className={styles.container}
-    col="8"
-    colMedium={colMedium}
-    isGridContainer
-  >
-    {body && <Typography type="body" dark className={styles.arrow} />}
-    <Typography type="small" dark>
-      {body}
-    </Typography>
-  </GridBlock>
-);
+/** Render inside a <figure> with the `figure` class from MediaCaption.module.css */
+const MediaCaption = ({ body }) =>
+  body ? (
+    <figcaption className={styles.caption}>
+      <Typography type="body" dark className={styles.arrow} />
+      <Typography type="small" dark>
+        {body}
+      </Typography>
+    </figcaption>
+  ) : null;
 
 export default MediaCaption;

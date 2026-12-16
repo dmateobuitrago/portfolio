@@ -1,6 +1,7 @@
 import React from "react";
 import Header from "./Header";
 import Footer from "./Footer";
+import Column from "./Column";
 import styled from "styled-components";
 
 const StyledLayout = styled.div`
@@ -27,11 +28,19 @@ class Layout extends React.Component {
   }
 
   render() {
+    const { home, children } = this.props;
+
     return (
       <StyledLayout>
-        <Header open={this.state.menuOpen} isHome={this.props.home}/>
-        <Content>{this.props.children}</Content>
-        <Footer></Footer>
+        <Column wide={home}>
+          <Header isHome={home} />
+        </Column>
+        <Content>
+          <Column wide={home}>{children}</Column>
+        </Content>
+        <Column wide={home}>
+          <Footer />
+        </Column>
       </StyledLayout>
     );
   }

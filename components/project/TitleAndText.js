@@ -1,14 +1,6 @@
 import React from "react";
 import Typography from "../atoms/Typography";
-import OneBigColumn from "../layout/OneBigColumn";
-import GridBlock from "../atoms/GridBlock";
-import styled from "styled-components";
-
-const QuoteContainer = styled(GridBlock)`
-  background: ${(props) => props.theme.background1};
-  border-radius: ${(props) => props.theme.baseUnitHalf};
-  border: ${(props) => props.theme.border1};
-`;
+import styles from "./TitleAndText.module.css";
 
 class TitleAndText extends React.Component {
   renderList(listItems) {
@@ -26,23 +18,21 @@ class TitleAndText extends React.Component {
       switch (item.type) {
         case "body":
           return (
-            <GridBlock key={index}>
-              <Typography type="body" dark>
-                {item.text}
-              </Typography>
-            </GridBlock>
+            <Typography key={index} type="body" dark>
+              {item.text}
+            </Typography>
           );
         case "list":
           return (
-            <GridBlock key={index}>{this.renderList(item.list)}</GridBlock>
+            <div key={index}>{this.renderList(item.list)}</div>
           );
         case "quote":
           return (
-            <QuoteContainer padding key={index} fullWidth>
+            <div key={index} className={styles.quote}>
               <Typography type="body" dark>
                 “{item.text}”
               </Typography>
-            </QuoteContainer>
+            </div>
           );
         default:
           return null;
@@ -52,17 +42,16 @@ class TitleAndText extends React.Component {
 
   render() {
     return (
-      <OneBigColumn>
-        <GridBlock col="8" colMedium="6" pb>
+      <section>
+        <div className={styles.title}>
           <Typography type="subtitle" dark bold>
             {this.props.title}
           </Typography>
-        </GridBlock>
-        <GridBlock isGridContainer col="8" colMedium="6" gap>
+        </div>
+        <div className={styles.content}>
           {this.renderContent(this.props.body)}
-        </GridBlock>
-        <GridBlock col="0" colMedium="2"></GridBlock>
-      </OneBigColumn>
+        </div>
+      </section>
     );
   }
 }

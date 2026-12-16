@@ -1,28 +1,28 @@
 import React, { useState } from "react";
-import OneBigColumn from "../layout/OneBigColumn";
-import GridBlock from "../atoms/GridBlock";
 import ExpandableImage from "./ExpandableImage";
 import MediaModal from "./MediaModal";
+import mediaStyles from "./Expandable.module.css";
+import styles from "./ImageGallery.module.css";
 
 const imgPath = "/static/images/";
 
+// `columns` is how many eighths of the row each image takes: 4 = two per row, 2 = four per row
 const ImageGallery = ({ images, columns }) => {
   const [expandedIndex, setExpandedIndex] = useState(null);
 
-  // To-do: Refactor this, cause it is adding paddings to all images, so it creates margin on the sides of the whole gallery and it doesn't show up aligned to the rest of the content. E.g. first and last image of the row has left and right margins
-  const renderedImages = images.map((image, index) => (
-    <GridBlock key={index} col="8" colMedium={columns} pl pr pb pt>
-      <ExpandableImage
-        src={imgPath + image}
-        label={`Expand image ${index + 1} of ${images.length}`}
-        onExpand={() => setExpandedIndex(index)}
-      />
-    </GridBlock>
-  ));
-
   return (
-    <OneBigColumn>
-      {renderedImages}
+    <div
+      className={`${mediaStyles.media} ${styles.gallery}`}
+      style={{ "--gallery-columns": 8 / columns }}
+    >
+      {images.map((image, index) => (
+        <ExpandableImage
+          key={index}
+          src={imgPath + image}
+          label={`Expand image ${index + 1} of ${images.length}`}
+          onExpand={() => setExpandedIndex(index)}
+        />
+      ))}
       {expandedIndex !== null && (
         <MediaModal
           items={images.map((image) => ({ type: "image", src: imgPath + image }))}
@@ -30,7 +30,7 @@ const ImageGallery = ({ images, columns }) => {
           onClose={() => setExpandedIndex(null)}
         />
       )}
-    </OneBigColumn>
+    </div>
   );
 };
 
