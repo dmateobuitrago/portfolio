@@ -42,7 +42,24 @@
   cursor: pointer;
 }
 
+.playButton {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.playBadge {
+  top: auto;
+  right: auto;
+  bottom: var(--space-1);
+  left: var(--space-1);
+}
+
 .imageButton:focus-visible,
+.playButton:focus-visible,
 .videoButton:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
