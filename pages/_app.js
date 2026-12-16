@@ -1,9 +1,12 @@
 import App from "next/app";
 import Head from "next/head";
+import { Inter } from "next/font/google";
 import { ThemeProvider } from "styled-components";
 import { tema } from "../styles/tema";
 import "../styles/tokens.css";
 import "../styles/globals.css";
+
+const inter = Inter({ weight: "600", subsets: ["latin"], display: "swap" });
 
 export default class MyApp extends App {
   render() {
@@ -17,6 +20,11 @@ export default class MyApp extends App {
           />
           <title>Mateo Buitrago Jara - Senior Product Designer</title>
         </Head>
+        <style jsx global>{`
+          :root {
+            --font-inter: ${inter.style.fontFamily};
+          }
+        `}</style>
         <ThemeProvider theme={tema}>
           <Component {...pageProps} />
         </ThemeProvider>

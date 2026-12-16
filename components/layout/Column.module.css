@@ -1,0 +1,14 @@
+.column {
+  width: min(100% - 2 * var(--space-2), var(--column-width));
+  margin-inline: auto;
+}
+
+.wide {
+  --column-width: var(--column-width-wide);
+}
+
+@media screen and (max-width: 960px) {
+  .column {
+    padding-block: var(--space-2);
+  }
+}

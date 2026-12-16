@@ -1,0 +1,5 @@
+.image {
+  display: block;
+  margin-bottom: var(--space-4);
+  border-radius: var(--border-radius-1);
+}

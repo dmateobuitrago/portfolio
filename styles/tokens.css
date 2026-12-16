@@ -12,9 +12,11 @@
   --color-pressed: #100f0f3a;
 
   --font-family: "Quador", Georgia, "Times New Roman", serif;
+  /* Only weight 600 is loaded (see pages/_app.js) — pair with font-weight: 600 */
+  --font-family-inter: var(--font-inter), sans-serif;
 
-  --font-size-small: 15px;
-  --font-size-medium: 20px;
+  --font-size-small: 14px;
+  --font-size-medium: 19px;
   --font-size-large: 30px;
   --font-size-xlarge: 40px;
   --font-size-xxlarge: 60px;
@@ -26,6 +28,10 @@
   --space-4: 40px;
   --space-8: 80px;
   --space-12: 120px;
+
+  /* Same values as maxBreakPoints.medium and .large in tema.js */
+  --column-width: 768px;
+  --column-width-wide: 960px;
 
   --border: 1px solid #100f0f1a;
 

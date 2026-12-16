@@ -55,3 +55,10 @@
   font-size: var(--font-size-small);
   line-height: 1.5;
 }
+
+/* Bold subtitle and body use Inter; other bold types stay in Quador */
+.subtitle.bold,
+.body.bold {
+  font-family: var(--font-family-inter);
+  font-weight: 600;
+}

@@ -305,6 +305,10 @@ export const data = {
           ],
         },
         {
+          type: "Divider",
+          size: "small",
+        },
+        {
           type: "ImageWithCaption",
           caption:
             "We triangulated heuristic findings with customer feedback and grouped the issues, giving each one a clear name and severity rating.",

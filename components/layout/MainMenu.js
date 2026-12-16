@@ -1,9 +1,9 @@
 import React from "react";
-import GridBlock from "../atoms/GridBlock";
 import Menu from "../molecules/Menu";
 import styled from "styled-components";
 
-const MenuBlock = styled(GridBlock)`
+const MenuBlock = styled.div`
+    padding: ${(props) => props.theme.baseUnit2};
     position: absolute;
     right: 0;
     top: 0;
@@ -23,7 +23,7 @@ class MainMenu extends React.Component {
 
   render() {
     return (
-      <MenuBlock col="4" colMedium="2" colLarge="1" padding>
+      <MenuBlock>
         <Menu
           open={this.props.open}
           handleMenuClick={this.handleMenuOpen}

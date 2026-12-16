@@ -1,21 +1,14 @@
 import React from "react";
-import OneBigColumn from "../layout/OneBigColumn";
-import styled from 'styled-components';
+import mediaStyles from "./Expandable.module.css";
+import styles from "./BigImage.module.css";
 
 const imgPath = "/static/images/";
 
-const MyImg = styled.img`
-  margin: 0 auto;
-`
-
-class BigImage extends React.Component {
-  render() {
-    return (
-      <OneBigColumn reverse>
-          <MyImg src={imgPath + this.props.image} />
-      </OneBigColumn>
-    );
-  }
-}
+const BigImage = ({ image }) => (
+  <img
+    className={`${mediaStyles.media} ${styles.image}`}
+    src={imgPath + image}
+  />
+);
 
 export default BigImage;

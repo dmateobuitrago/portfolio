@@ -1,59 +1,19 @@
 import React from "react";
-import Typography from "../../components/atoms/Typography";
-import DataPair from "../molecules/DataPair";
-import GridContainer from "../atoms/GridContainer";
-import GridBlock from "../atoms/GridBlock";
-import OneBigColumn from "../layout/OneBigColumn";
-import styled from "styled-components";
+import Typography from "../atoms/Typography";
+import styles from "./ProjectIntro.module.css";
 
 const imgPath = "/static/images/";
 
-const Image = styled.img`
-  margin-bottom: ${(props) => props.theme.baseUnit2};
-`;
-
-const SummaryContainer = styled(GridContainer)`
-  > div:nth-child(odd) {
-    padding-right: ${(props) => props.theme.baseUnit};
-  }
-  > div:nth-child(even) {
-    padding-left: ${(props) => props.theme.baseUnit};
-  }
-`;
-
-class ProjectIntro extends React.Component {
-  renderSummary() {
-    let summary = [];
-    const s = this.props.summary;
-    for (let key in this.props.summary) {
-      if (s.hasOwnProperty(key)) {
-        summary.push(
-          <GridBlock key={key} col="4" colSmall="4" colMedium="4">
-            <DataPair name={key} value={s[key]} />
-          </GridBlock>,
-        );
-      }
-    }
-    return summary;
-  }
-
-  render() {
-    return (
-      <OneBigColumn>
-        <GridBlock col="8" gap isGridContainer>
-          <Image src={imgPath + this.props.image} />
-          <GridBlock col="8">
-            <Typography type="huge" dark bold>
-              {this.props.title}
-            </Typography>
-            <Typography type="subtitle" dark>
-              {this.props.tagline}
-            </Typography>
-          </GridBlock>
-        </GridBlock>
-      </OneBigColumn>
-    );
-  }
-}
+const ProjectIntro = ({ image, title, tagline }) => (
+  <>
+    <img className={styles.image} src={imgPath + image} />
+    <Typography type="title" dark bold>
+      {title}
+    </Typography>
+    <Typography type="subtitle" dark>
+      {tagline}
+    </Typography>
+  </>
+);
 
 export default ProjectIntro;

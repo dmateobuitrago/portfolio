@@ -1,10 +1,8 @@
 import React, { useRef } from "react";
 import Layout from "../components/layout/Layout";
 import ProjectCard from "../components/molecules/ProjectCard";
-import OneBigColumn from "../components/layout/OneBigColumn";
 import { data } from "../static/data/data";
 import Typography from "../components/atoms/Typography";
-import GridBlock from "../components/atoms/GridBlock";
 import Intro from "./components/Intro";
 import styles from "./Index.module.css";
 import Divider from "../components/atoms/Divider";
@@ -53,7 +51,7 @@ function Index() {
 
   return (
     <Layout home={true}>
-      <OneBigColumn gap>
+      <div className={styles.page}>
         <Intro />
         <div ref={main}>
           <div className={styles.projectGroup}>
@@ -151,7 +149,7 @@ function Index() {
             />
           </div>
         </div>
-      </OneBigColumn>
+      </div>
     </Layout>
   );
 }
