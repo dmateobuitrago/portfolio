@@ -7,6 +7,7 @@ import ImpactCallOut from "../components/project/ImpactCallOut";
 import BigImage from "../components/project/BigImage";
 import ImageWithCaption from "../components/project/ImageWithCaption";
 import VideoWithCaption from "../components/project/VideoWithCaption";
+import Placeholder from "../components/project/Placeholder";
 import Divider from "../components/atoms/Divider";
 import ImageGallery from "../components/project/ImageGallery";
 
@@ -16,7 +17,11 @@ class Project extends React.Component {
   }
 
   renderTitleAndText(item, index) {
-    return <TitleAndText key={index} title={item.title} body={item.content} />;
+    return <TitleAndText key={index} title={item.title} titleType={item.titleType} body={item.content} />;
+  }
+
+  renderPlaceholder(item, index) {
+    return <Placeholder key={index} label={item.label} />;
   }
 
   renderImpactCallOut(item, index) {
@@ -65,6 +70,9 @@ class Project extends React.Component {
           break;
         case "ImageGallery":
           renderElement.push( this.renderImageGallery(item, index));
+          break;
+        case "Placeholder":
+          renderElement.push( this.renderPlaceholder(item, index));
           break;
         case "Divider":
           renderElement.push(<Divider key={index} size={item.size}/>);

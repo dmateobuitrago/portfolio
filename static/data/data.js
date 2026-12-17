@@ -1355,5 +1355,371 @@ export const data = {
         },
       ],
     },
+    {
+      title: "Perk Trips",
+      id: "11",
+      slug: "perk-trips",
+      tagline:
+        "A trip that matches how a business traveler thinks about it: a place to host bookings and expenses.",
+      image: "perk-trips/hero.png",
+      isExternal: false,
+      content: [
+        {
+          type: "TitleAndText",
+          title: "tl;dr",
+          titleType: "section",
+          content: [
+            {
+              type: "body",
+              text: "I redesigned the Trip experience at Perk, to match business travelers mental models and set up the foundations for an integrated Travel & Spend platform.",
+            },
+          ],
+        },
+        { type: "Divider" },
+        {
+          type: "TitleAndText",
+          title: "A long standing problem",
+          titleType: "section",
+        },
+        {
+          type: "TitleAndText",
+          title: "How the trip started",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "A <em>trip</em> was one of the core entities created when Perk, a business travel tool, started.",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        { type: "ImageWithCaption", image: "perk-trips/trip01.png", caption: "Perk started selling only flights in their platform, so every booking created a trip." },
+        { type: "Divider", size: "small" },
+        {
+          type: "TitleAndText",
+          content: [
+            {
+              type: "body",
+              text: "Perk grew and started selling hotels, trains and car rentals, while the trip stayed fixed under the assumption that travelers book everything they need in a single session.",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        { type: "ImageWithCaption", image: "perk-trips/trip02.png" },
+        { type: "Divider" },
+        {
+          type: "TitleAndText",
+          title: "How usage proved us wrong...",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "Planning happens in different moments and business travelers need flexibility. We learn that:",
+            },
+            {
+              type: "list",
+              list: [
+                "People tend to book flights first, to secure prices and availability.",
+                "Experienced users book the outbound and return flights separately to have flexibility when cancelling.",
+              ],
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        { type: "ImageWithCaption", image: "perk-trips/trip03.png", caption: "A flight booked today and a hotel next week would create two trips." },
+        { type: "Divider", size: "small" },
+        {
+          type: "TitleAndText",
+          title: "… and it was too expensive to fix",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "The <em>trip </em>is the backbone of the Perk architecture. Any change on it was risky and expensive. A handful of rejected proposals proved that teams wanted to fix it but never got buy-in.",
+            },
+            {
+              type: "body",
+              text: "",
+            },
+          ],
+        },
+        { type: "Divider" },
+        {
+          type: "TitleAndText",
+          title: "The right context to fix it",
+          titleType: "section",
+        },
+        {
+          type: "TitleAndText",
+          title: "Expense management: the great excuse to push for a change",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "In 2024 TravelPerk acquired Yokoy, an expense management tool and later rebranded to Perk, a Travel and Expense solution. This integration was the right context to build a trip that matches users mental models.",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        {
+          type: "ImageWithCaption",
+          image: "perk-trips/trip04.png",
+          caption: "The premise was simple, a Perk <em>trip</em> should match the real world journey, grouping bookings and expenses."
+        },
+        { type: "Divider" },
+        /*
+        {
+          type: "TitleAndText",
+          title:
+            "Our pitch: A vision for a unified trip across Travel and Spend",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "I worked closely with my PM to pitch a canonical trip object to other squads and the leadership team. Compared to previous attempts, our approach drifted from talking about the problem to showing which opportunities will be unlocked if we built this.",
+            },
+            {
+              type: "body",
+              text: "A more flexible trip would allow Perk customers to:",
+            },
+            {
+              type: "list",
+              list: [
+                "See everything related to a trip in a single place, from bookings, expenses to recommendations and their overall itinerary",
+                "Report and analise a real total trip cost",
+                "Issue trip bounded cards, for travelers to spend during travel, while staying compliant",
+              ],
+            },
+            {
+              type: "body",
+              text: "The pitch consisted in a clear product strategy, led by my PM, where I contributed, plus vision prototypes, aiming to inspire stakeholders on how the trip can be the go-to-place for business travelers using Perk.",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        { type: "Placeholder", label: "[Add vision proto videos + images]" },
+        { type: "Divider", size: "small" },
+        {
+          type: "TitleAndText",
+          content: [
+            {
+              type: "body",
+              text: "Once we got leadership buy-in it was time to get our hands down to delivery work.",
+            },
+          ],
+        },
+        { type: "Divider" },
+        {
+          type: "TitleAndText",
+          title: "Making it happen",
+          titleType: "section",
+        },
+        {
+          type: "TitleAndText",
+          title: "Introducing a new entity that groups existing ones",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "As mentioned above, the current trip is one of the key entities of the existing architecture and updating it to make it more flexible was too risky. We needed a solution that is backwards compatible, to be able to roll back if something wrong goes during beta testing. And finally, we couldn’t afford to build the trip from scratch, it would require an enourmous effort to support all the existing features and workflows.",
+            },
+            {
+              type: "body",
+              text: "Because of this main reasons, we decided to introduce a trip wrapper entity, one that groups bookings and expenses as flexible as we need, while building on top of existing entities which will carry the heavy business logic already implemented.",
+            },
+          ],
+        },
+        { type: "Divider" },
+        {
+          type: "TitleAndText",
+          title: "Phasing it by persona: My trips vs. Team trips",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "We started where we knew more: the traveller experience. Feedback came through the years from different sources and in different shapes, but all converged into one clear problem: travelers want a single place to check their travel plans, for a given trip, no matter if they book all together or in separate sessions.",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        {
+          type: "Placeholder",
+          label: "[diagram of different feedback coming to perk]",
+        },
+        { type: "Divider", size: "small" },
+        {
+          type: "TitleAndText",
+          content: [
+            {
+              type: "body",
+              text: "We didn’t need to do yet another user research study, we have enough information to go with an informed opinion and build a first version for travellers.",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        { type: "Placeholder", label: "[v1 of My trips]" },
+        { type: "Divider", size: "small" },
+        {
+          type: "TitleAndText",
+          content: [
+            {
+              type: "body",
+              text: "In the other hand, other personas from our client companies also care about <em>the trip: </em>travel managers booking travel for executives or contractors, line managers approving travel for their reports, analysts creating internal business travel reports, etc. This was all unknown for us, we needed more discovery, but it shouldn’t stop the team to start building.",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        { type: "Placeholder", label: "[image of an unknown Team trips]" },
+        { type: "Divider" },
+        */
+        {
+          type: "TitleAndText",
+          title: "My trips, the first release.",
+          titleType: "section",
+          content: [
+            {
+              type: "body",
+              text: "We build My trips to cater for the main jobs-to-be done of a traveler: booking travel, finding the details for their trip and managing their bookings when they need.",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        {
+          type: "TitleAndText",
+          title: "Smart matching at checkout",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "When booking travel, we would create a new trip or match it to an existing one, so travelers have a single place to see all their travel plans.",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        {
+          type: "ImageWithCaption",
+          image: "perk-trips/trip05.png",
+          caption:
+            "We introduce the trip component when checking out, powered by a simple date matching logic, so travelers only need to fix it in few cases where is hard to guess their trip plan.",
+        },
+        { type: "Divider" },
+        {
+          type: "TitleAndText",
+          title: "A simple list of Upcoming and Past trips",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "The legacy trips page was solving for too many personas and jobs-to-be-done. We decided to scope My trips to only trips when the user is traveling, so a simple Upcoming and Past list of trips was enough.",
+            },
+            {
+              type: "body",
+              text: "Why to keep Past trips visible? Some people asked. Simply because Past trips still relevant if you need to submit expenses and wait till get reimbursed. We made this decision keeping in mind we are building integrated Travel and Spend platform.",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        { type: "ImageWithCaption", image: "perk-trips/trip06.png" },
+        { type: "Divider" },
+        {
+          type: "TitleAndText",
+          title: "A way for users to build the trip as they book",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "As mentioned earlier, business travelers don’t necessarily know the exact details of what they need to book. They tend to book a flight first to secure it, while the hotel reservation can wait for later.",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        { type: "ImageWithCaption", image: "perk-trips/trip07.png" },
+        { type: "Divider" },
+        { type: "TitleAndText", title: "Impact", titleType: "section" },
+        {
+          type: "TitleAndText",
+          title: "Beta launch",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "Sharing to a subset of customers, helped us tweak details and identify problems that were hard to predict without releasing it.",
+            },
+            {
+              type: "body",
+              text: "It also helped us to see early signals if our solution solved the problem, so far:",
+            },
+            {
+              type: "list",
+              list: [
+                "Trip fragmentation fell from 83% to 22%",
+                "Search-to-book, converted 10 points more when starting from the trip",
+              ],
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        {
+          type: "ImageWithCaption",
+          image: "perk-trips/trip08.png",
+          caption:
+            "Also, some engaged point-of-contact from our clients have shared this update with the travelers in their company",
+        },
+        { type: "Divider" },
+        {
+          type: "TitleAndText",
+          title: "Unlocking value for other teams",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "The nature of this project was strategic: set the foundations for other teams to build value for our customers:",
+            },
+            {
+              type: "list",
+              list: [
+                "Trip cards: date bounded cards, tied to the trip dates, so travelers don’t spend out of pocket.",
+                "Automated the per-diems calculation, by inferring the traveler itinerary from the bookings.",
+                "An agentic trip planner to delegate the planning and booking to an agent.",
+              ],
+            },
+          ],
+        },
+        { type: "Divider" },
+        {
+          type: "TitleAndText",
+          title: "How I used AI in this project",
+          titleType: "section",
+        },
+        {
+          type: "TitleAndText",
+          title: "High-fi prototyping that lands into Figma specs",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "The sweet spot that I’ve found as of December 2026: prototype heavily on the code-base, with real data and the code components, to get alignment. Once settled in a direction, delegate the spec creation to an agent to handover.",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        { type: "VideoWithCaption", video: "perk-trips/trip proto video.mov", caption: "A code-based prototype that explored interactions, different layouts and UI." },
+        { type: "ImageWithCaption", image: "perk-trips/trip09.png", caption: "A refined spec on Figma, to handover to engineers." },
+        { type: "Divider" },
+        {
+          type: "TitleAndText",
+          title: "Making changes directly on production",
+          titleType: "body",
+          content: [
+            {
+              type: "body",
+              text: "Instead of raising tickets for engineers, I'd do the fixes myself",
+            },
+          ],
+        },
+        { type: "Divider", size: "small" },
+        { type: "ImageWithCaption", image: "perk-trips/trip10.png", caption: "In the 3 months of building mode, I've contributed with 14 PRs, from content changes, UI, interaction and navigation improvements." },
+      ],
+    },
   ],
 };

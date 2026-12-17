@@ -36,6 +36,17 @@
   }
 }
 
+/* Groups several subsections in a project page: sits between title and body */
+.section {
+  font-size: 24px;
+  line-height: 1.5;
+}
+@media screen and (min-width: 961px) {
+  .section {
+    font-size: var(--font-size-large);
+  }
+}
+
 .subtitle {
   font-size: var(--font-size-medium);
   line-height: 1.5;

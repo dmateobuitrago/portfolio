@@ -3,6 +3,7 @@ import ExpandIcon from "./ExpandIcon";
 import MediaCaption from "./MediaCaption";
 import MediaModal from "./MediaModal";
 import PlayIcon from "./PlayIcon";
+import { plainText } from "./renderText";
 import captionStyles from "./MediaCaption.module.css";
 import styles from "./Expandable.module.css";
 
@@ -67,7 +68,7 @@ const VideoWithCaption = ({ video, body }) => {
           type="button"
           className={styles.playButton}
           onClick={togglePlay}
-          aria-label={`${playing ? "Pause" : "Play"} video${body ? `: ${body}` : ""}`}
+          aria-label={`${playing ? "Pause" : "Play"} video${body ? `: ${plainText(body)}` : ""}`}
         >
           <video
             ref={videoRef}
@@ -89,7 +90,7 @@ const VideoWithCaption = ({ video, body }) => {
           type="button"
           className={`${styles.badge} ${styles.videoButton}`}
           onClick={expand}
-          aria-label={body ? `Expand video: ${body}` : "Expand video"}
+          aria-label={body ? `Expand video: ${plainText(body)}` : "Expand video"}
           aria-haspopup="dialog"
         >
           <ExpandIcon />
