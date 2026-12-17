@@ -285,10 +285,6 @@ export const data = {
         },
         {
           type: "Divider",
-          size: "small",
-        },
-        {
-          type: "Divider",
         },
         {
           type: "TitleAndText",
@@ -419,7 +415,6 @@ export const data = {
         },
         {
           type: "Divider",
-          size: "small",
         },
         {
           type: "TitleAndText",
@@ -455,7 +450,6 @@ export const data = {
         },
         {
           type: "Divider",
-          size: "small",
         },
         {
           type: "TitleAndText",
@@ -712,9 +706,6 @@ export const data = {
           type: "ImageWithCaption",
           caption: "",
           image: "verse/versecard.png",
-        },
-        {
-          type: "Divider",
         },
       ],
     },
@@ -985,6 +976,10 @@ export const data = {
           ],
         },
         {
+          type: "Divider",
+          size: "small",
+        },
+        {
           type: "TitleAndText",
           title: "Improvement 1: Persisting filters",
           content: [
@@ -1003,6 +998,9 @@ export const data = {
           caption:
             "Example of how filters now persist when customers update their search parameters",
           video: "filters/persisting-filters.mov",
+        },
+        {
+          type: "Divider",
         },
         {
           type: "TitleAndText",
@@ -1029,6 +1027,9 @@ export const data = {
           image: "filters/usability-improvements.png",
         },
         {
+          type: "Divider",
+        },
+        {
           type: "TitleAndText",
           title: "Improvement 3: Time presets",
           content: [
@@ -1046,6 +1047,9 @@ export const data = {
           type: "VideoWithCaption",
           caption: "How can users quickly set time filters using presets",
           video: "filters/time-presets.mov",
+        },
+        {
+          type: "Divider",
         },
         {
           type: "TitleAndText",
