@@ -13,7 +13,7 @@ function HowIWorkWithAI() {
         How I work with AI
       </Typography>
       <Typography type="body" dark>
-        Last updated: May 2026
+        Last updated: December 2026
       </Typography>
       <Divider />
       <Typography type="body" dark>
@@ -74,6 +74,29 @@ function HowIWorkWithAI() {
       <ImageWithCaption
         image="me/contributions.gif"
         body="I've been continously contributing to production code"
+      />
+      <ImageWithCaption
+        image="perk-trips/trip10.png"
+        body='In the <a href="/perk-trips">Trips project</a>, I contributed with 14 PRs, from content changes, UI, interaction and navigation improvements.'
+      />
+      <Divider />
+      <Typography type="body" dark bold>
+        High-fi prototyping that lands into Figma specs
+      </Typography>
+      <Typography type="body" dark>
+        The sweet spot that I’ve found as of December 2026: prototype
+        heavily on the code-base, with real data and the code components, to
+        get alignment. Once settled in a direction, delegate the spec
+        creation to an agent to handover.
+      </Typography>
+      <Divider />
+      <VideoWithCaption
+        video="perk-trips/trip proto video.mov"
+        body="A code-based prototype that explored interactions, different layouts and UI."
+      />
+      <ImageWithCaption
+        image="perk-trips/trip09.png"
+        body="A refined spec on Figma, to handover to engineers."
       />
     </Layout>
   );
