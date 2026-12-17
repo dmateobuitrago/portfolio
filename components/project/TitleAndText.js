@@ -1,12 +1,13 @@
 import React from "react";
 import Typography from "../atoms/Typography";
+import { renderText } from "./renderText";
 import styles from "./TitleAndText.module.css";
 
 class TitleAndText extends React.Component {
   renderList(listItems) {
     return listItems.map((listItem, index) => (
       <Typography key={index} type="body" dark>
-        * {listItem}
+        * {renderText(listItem)}
       </Typography>
     ));
   }
@@ -19,7 +20,7 @@ class TitleAndText extends React.Component {
         case "body":
           return (
             <Typography key={index} type="body" dark>
-              {item.text}
+              {renderText(item.text)}
             </Typography>
           );
         case "list":
@@ -30,7 +31,7 @@ class TitleAndText extends React.Component {
           return (
             <div key={index} className={styles.quote}>
               <Typography type="body" dark>
-                “{item.text}”
+                “{renderText(item.text)}”
               </Typography>
             </div>
           );
@@ -43,11 +44,13 @@ class TitleAndText extends React.Component {
   render() {
     return (
       <section>
-        <div className={styles.title}>
-          <Typography type="subtitle" dark bold>
-            {this.props.title}
-          </Typography>
-        </div>
+        {this.props.title && (
+          <div className={styles.title}>
+            <Typography type={this.props.titleType || "subtitle"} dark bold>
+              {this.props.title}
+            </Typography>
+          </div>
+        )}
         <div className={styles.content}>
           {this.renderContent(this.props.body)}
         </div>

@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import ExpandIcon from "./ExpandIcon";
 import MediaCaption from "./MediaCaption";
 import MediaModal from "./MediaModal";
+import { plainText } from "./renderText";
 import captionStyles from "./MediaCaption.module.css";
 import styles from "./Expandable.module.css";
 
@@ -32,7 +33,7 @@ const VideoWithCaption = ({ video, body }) => {
           type="button"
           className={`${styles.badge} ${styles.videoButton}`}
           onClick={expand}
-          aria-label={body ? `Expand video: ${body}` : "Expand video"}
+          aria-label={body ? `Expand video: ${plainText(body)}` : "Expand video"}
           aria-haspopup="dialog"
         >
           <ExpandIcon />

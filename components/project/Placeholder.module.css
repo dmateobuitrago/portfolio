@@ -1,0 +1,11 @@
+.box {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-2);
+  border: 1px dashed var(--color-pressed);
+  border-radius: var(--border-radius-1);
+  background: var(--color-hover);
+}

@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Typography from "../atoms/Typography";
+import { plainText, renderText } from "./renderText";
 import styles from "./MediaModal.module.css";
 
 // Only offer zoom when the file holds noticeably more detail than what fits on screen
@@ -163,7 +164,7 @@ const MediaModal = ({ items, initialIndex = 0, onClose }) => {
             ref={imageRef}
             className={imageClasses}
             src={item.src}
-            alt={item.caption || ""}
+            alt={plainText(item.caption || "")}
             onLoad={updateCanZoom}
             onClick={handleImageClick}
           />
@@ -172,7 +173,7 @@ const MediaModal = ({ items, initialIndex = 0, onClose }) => {
 
       {item.caption && (
         <Typography type="small" className={styles.caption}>
-          {item.caption}
+          {renderText(item.caption)}
         </Typography>
       )}
     </dialog>,

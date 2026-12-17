@@ -68,6 +68,9 @@ let theStyles = `
     border-collapse: collapse;
     border-spacing: 0;
   }
+  em {
+    font-style: italic;
+  }
   img {
     max-width: 100%;
   }

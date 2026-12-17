@@ -20,6 +20,7 @@ const tokens = projects[2];
 const perkFiltering = projects[6];
 const bookingConfirmation = projects[7];
 const nameCorrections = projects[8];
+const perkTrips = projects[9];
 
 const imgPath = "/static/images/";
 
@@ -65,6 +66,15 @@ function Index() {
                 time as possible, so they can succeed in their real jobs.
               </Typography>
             </div>
+            <ProjectCard
+              className="project-card"
+              name={perkTrips.title}
+              tagline={perkTrips.tagline}
+              slug={perkTrips.slug}
+              img={imgPath + perkTrips.image}
+              id={perkTrips.id}
+              isExternal={perkTrips.isExternal}
+            />
             <ProjectCard
               className="project-card"
               name={checkout.title}
