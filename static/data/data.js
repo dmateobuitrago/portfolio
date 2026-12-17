@@ -1703,7 +1703,7 @@ export const data = {
           ],
         },
         { type: "Divider", size: "small" },
-        { type: "VideoWithCaption", video: "perk-trips/trip proto video.mov", caption: "A code-based protoype that explored interatctions, different layouts and UI." },
+        { type: "VideoWithCaption", video: "perk-trips/trip proto video.mov", caption: "A code-based prototype that explored interactions, different layouts and UI." },
         { type: "ImageWithCaption", image: "perk-trips/trip09.png", caption: "A refined spec on Figma, to handover to engineers." },
         { type: "Divider" },
         {
