@@ -3,7 +3,16 @@
   flex-direction: column;
   justify-content: center;
   gap: var(--space-2);
-  height: calc(100vh - 62px);
+  /* Space taken above the intro: the header and, up to 960px, the padding of the columns */
+  --intro-offset: 62px;
+  min-height: calc(100vh - var(--intro-offset));
+  min-height: calc(100svh - var(--intro-offset));
+}
+
+@media screen and (max-width: 960px) {
+  .intro {
+    --intro-offset: 121px;
+  }
 }
 
 .top {

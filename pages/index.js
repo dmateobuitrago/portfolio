@@ -60,11 +60,6 @@ function Index() {
               <Typography type="subtitle" bold dark>
                 Improving business travel
               </Typography>
-              <Typography type="body" dark>
-                At Perk, my mission is to deliver a friction-less experience for
-                business travelers. One where they can rely and spend as little
-                time as possible, so they can succeed in their real jobs.
-              </Typography>
             </div>
             <ProjectCard
               className="project-card"
@@ -110,11 +105,6 @@ function Index() {
               <Typography type="subtitle" bold dark>
                 Reducing support tickets through clearer UX
               </Typography>
-              <Typography type="body" dark>
-                Perk's customer care team handles thousands of tickets that that
-                clear UX can prevent. I worked across multiple initiatives to
-                reduce those tickets, optimising cost to serve.
-              </Typography>
             </div>
             <ProjectCard
               className="project-card"
@@ -129,10 +119,6 @@ function Index() {
             <div>
               <Typography type="subtitle" bold dark>
                 Scaled Perk’s design foundations
-              </Typography>
-              <Typography type="body" dark>
-                I maintained and scaled Perk’s design system, setting it up for
-                successful a rebrand.
               </Typography>
             </div>
             <ProjectCard

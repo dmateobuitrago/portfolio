@@ -16,7 +16,7 @@ export default class MyApp extends App {
         <Head>
           <meta
             name="viewport"
-            content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=0"
+            content="width=device-width, initial-scale=1"
           />
           <title>Mateo Buitrago Jara - Senior Product Designer</title>
         </Head>

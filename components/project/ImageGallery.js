@@ -12,7 +12,7 @@ const ImageGallery = ({ images, columns }) => {
 
   return (
     <div
-      className={`${mediaStyles.media} ${styles.gallery}`}
+      className={`${mediaStyles.media} ${styles.gallery} ${columns <= 2 ? styles.dense : ""}`}
       style={{ "--gallery-columns": 8 / columns }}
     >
       {images.map((image, index) => (
