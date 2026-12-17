@@ -1,6 +1,7 @@
 import React from "react";
 import Typography from "../atoms/Typography";
 import { renderText } from "./renderText";
+import tocStyles from "./TableOfContents.module.css";
 import styles from "./TitleAndText.module.css";
 
 class TitleAndText extends React.Component {
@@ -43,7 +44,7 @@ class TitleAndText extends React.Component {
 
   render() {
     return (
-      <section>
+      <section id={this.props.id} className={tocStyles.anchor}>
         {this.props.title && (
           <div className={styles.title}>
             <Typography type={this.props.titleType || "subtitle"} dark bold>

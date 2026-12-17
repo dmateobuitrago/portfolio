@@ -1,9 +1,10 @@
 import React from "react";
 import Typography from "../atoms/Typography";
+import tocStyles from "./TableOfContents.module.css";
 import styles from "./ImpactCallOut.module.css";
 
-const ImpactCallOut = ({ title, subtitle, body = [] }) => (
-  <section>
+const ImpactCallOut = ({ id, title, subtitle, body = [] }) => (
+  <section id={id} className={tocStyles.anchor}>
     <div className={styles.heading}>
       <Typography type="subtitle" dark bold>
         {title}
