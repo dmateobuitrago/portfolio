@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import ExpandableImage from "./ExpandableImage";
 import MediaCaption from "./MediaCaption";
 import MediaModal from "./MediaModal";
+import { plainText } from "./renderText";
 import captionStyles from "./MediaCaption.module.css";
 import styles from "./Expandable.module.css";
 
@@ -15,7 +16,7 @@ const ImageWithCaption = ({ image, body }) => {
     <figure className={`${styles.media} ${captionStyles.figure}`}>
       <ExpandableImage
         src={src}
-        label={body ? `Expand image: ${body}` : "Expand image"}
+        label={body ? `Expand image: ${plainText(body)}` : "Expand image"}
         onExpand={() => setExpanded(true)}
       />
       <MediaCaption body={body} />
