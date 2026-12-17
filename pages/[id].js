@@ -10,22 +10,25 @@ import VideoWithCaption from "../components/project/VideoWithCaption";
 import Placeholder from "../components/project/Placeholder";
 import Divider from "../components/atoms/Divider";
 import ImageGallery from "../components/project/ImageGallery";
+import TableOfContents from "../components/project/TableOfContents";
+import { getHeadings } from "../components/project/getHeadings";
+import tocStyles from "../components/project/TableOfContents.module.css";
 
 class Project extends React.Component {
   constructor() {
     super();
   }
 
-  renderTitleAndText(item, index) {
-    return <TitleAndText key={index} title={item.title} titleType={item.titleType} body={item.content} />;
+  renderTitleAndText(item, index, id) {
+    return <TitleAndText key={index} id={id} title={item.title} titleType={item.titleType} body={item.content} />;
   }
 
   renderPlaceholder(item, index) {
     return <Placeholder key={index} label={item.label} />;
   }
 
-  renderImpactCallOut(item, index) {
-    return <ImpactCallOut key={index} title={item.title} subtitle={item.subtitle} body={item.content} />;
+  renderImpactCallOut(item, index, id) {
+    return <ImpactCallOut key={index} id={id} title={item.title} subtitle={item.subtitle} body={item.content} />;
   }
 
   renderImageWithCaption(item, index) {
@@ -44,20 +47,21 @@ class Project extends React.Component {
     return <ImageGallery key={index} images={item.images} columns={item.columns} />;
   }
 
-  renderContent(content) {
+  renderContent(content, headings) {
     if(!content){
       return "";
     }
+    const headingIds = Object.fromEntries(headings.map(({ index, id }) => [index, id]));
     let renderElement = []
     content.map((item,index) => {
       let type = item.type;
 
       switch (type) {
         case "TitleAndText":
-          renderElement.push( this.renderTitleAndText(item, index));
+          renderElement.push( this.renderTitleAndText(item, index, headingIds[index]));
           break;
         case "ImpactCallOut":
-          renderElement.push( this.renderImpactCallOut(item, index));
+          renderElement.push( this.renderImpactCallOut(item, index, headingIds[index]));
           break;
         case "ImageWithCaption":
           renderElement.push( this.renderImageWithCaption(item, index));
@@ -84,6 +88,8 @@ class Project extends React.Component {
   }
 
   render() {
+    const headings = getHeadings(this.props.content);
+
     return (
       <Layout>
         <ProjectIntro
@@ -91,9 +97,12 @@ class Project extends React.Component {
           tagline={this.props.tagline}
           image={this.props.image}
         />
-        <Divider />
-          {this.renderContent(this.props.content)}
-        <Divider />
+        <div className={tocStyles.container}>
+          <TableOfContents headings={headings} />
+          <Divider />
+            {this.renderContent(this.props.content, headings)}
+          <Divider />
+        </div>
       </Layout>
     );
   }

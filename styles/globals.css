@@ -21,3 +21,10 @@ a.textLink:hover {
   /* ease */
   --animation-ease-quick: cubic-bezier(0.5, 0, 0.42, 1.14);
 }
+
+/* Links in the table of contents glide to their section */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-toc]) {
+    scroll-behavior: smooth;
+  }
+}
