@@ -13,4 +13,19 @@
   padding-top: var(--space-2);
   padding-bottom: var(--space-2);
   align-items: center;
+  white-space: nowrap;
+}
+
+.shortLabel {
+  display: none;
+}
+
+@media screen and (max-width: 450px) {
+  .fullLabel {
+    display: none;
+  }
+
+  .shortLabel {
+    display: inline;
+  }
 }

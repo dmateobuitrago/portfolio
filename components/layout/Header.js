@@ -13,9 +13,10 @@ const Header = ({ isHome }) => {
     return (
       <div className={styles.linksBlock}>
         {data.navBarLinks.map((item, index) => (
-          <Typography type="small" dark>
-            <Link className="textLink" key={index} href={item[1]}>
-              {item[0]}
+          <Typography key={index} type="small" dark>
+            <Link className="textLink" href={item[1]} aria-label={item[0]}>
+              <span className={styles.fullLabel}>{item[0]}</span>
+              <span className={styles.shortLabel}>{item[2]}</span>
             </Link>
           </Typography>
         ))}

@@ -42,6 +42,13 @@
   cursor: pointer;
 }
 
+/* Extends the tap area to 44px without covering more of the video */
+.videoButton::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
 .playButton {
   display: block;
   max-width: 100%;

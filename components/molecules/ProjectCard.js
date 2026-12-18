@@ -45,7 +45,7 @@ const ProjectCard = ({
       {isLoading ? (
         <div className={styles.placeholder} />
       ) : (
-        <img src={img} alt={name} />
+        <img className={styles.image} src={img} alt={name} />
       )}
     </div>
   );

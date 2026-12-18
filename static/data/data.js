@@ -1,7 +1,8 @@
 export const data = {
+  // [label, href, short label for phones]
   navBarLinks: [
-    ["About me", "/about"],
-    ["How I work with AI", "/how-i-work-with-ai"],
+    ["About me", "/about", "About"],
+    ["How I work with AI", "/how-i-work-with-ai", "AI"],
   ],
   footerLinks: [
     ["About me", "/about"],

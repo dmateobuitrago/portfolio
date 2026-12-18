@@ -6,6 +6,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--space-2);
+  /* Rows are far enough apart for the 44px tap areas of the links not to overlap */
+  gap: 24px var(--space-2);
   padding-block: var(--space-2);
 }

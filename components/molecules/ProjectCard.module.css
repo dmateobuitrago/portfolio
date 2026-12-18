@@ -27,8 +27,21 @@
   bottom: 2px;
 }
 
+/* The placeholder and the image take the same space, so the page doesn't change height
+   when images load. The scroll animations on the home page depend on that */
+.placeholder,
+.image {
+  display: block;
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.image {
+  object-fit: cover;
+}
+
 .placeholder {
-  height: 300px;
   background: black;
   opacity: 0.05;
 }
