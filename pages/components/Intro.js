@@ -1,4 +1,7 @@
 import Typography from "../../components/atoms/Typography";
+import YearsSince, {
+  PRODUCT_DESIGN_START,
+} from "../../components/atoms/YearsSince";
 import styles from "./Intro.module.css";
 
 const imgPath = "/static/images/";
@@ -14,7 +17,8 @@ function Intro() {
       </div>
       <div className={styles.taglines}>
         <Typography className={styles.tagline} type="subtitle" dark>
-          I’m a Senior Product Designer with +7 years of experience
+          I’m a Senior Product Designer with{" "}
+          <YearsSince date={PRODUCT_DESIGN_START} unit=" years" /> of experience
         </Typography>
         <Typography className={styles.tagline} type="subtitle" dark>
           I craft digital products that improves people's day-to-day and
